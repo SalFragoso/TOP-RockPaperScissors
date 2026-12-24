@@ -8,6 +8,9 @@
 
 <script>
 
+    let humanScore = 0
+    let computerScore = 0
+
     function getComputerChoice() {
         let randomNum = Math.floor(Math.random() * 3)
 
@@ -24,9 +27,57 @@
         return prompt('What is your choice?')
     }
 
-    console.log(getComputerChoice())
-    console.log(getHumanChoice())
+    function playRound(human, computer) {
+        if(human === computer) {
+            return `Draw ${computer}`
+        }
 
+        else if(human === 'rock' && computer === 'paper') {
+            computerScore ++
+            return `You Lose! ${computer}`
+        }
+
+        else if (human === 'paper' && computer === 'scissors') {
+            computerScore ++
+            return `You Lose! ${computer}`
+        }
+
+        else if (human === 'scissors' && computer === 'rock') {
+            computerScore ++
+            return `You Lose! ${computer}`
+        }
+
+        else {
+            humanScore ++
+            return `You Win! ${computer}`
+        }
+
+    }
+
+    function playGame(){
+
+        for(let i = 0; i < 5; i++) {
+            human = getHumanChoice().toLowerCase()
+            computer = getComputerChoice().toLowerCase()
+            alert(playRound(human, computer))
+            console.log(`Your Score: ${humanScore} Computer Score: ${computerScore}`)
+
+        }
+
+        if(humanScore > computerScore){
+            alert ('You Win!')
+        }
+
+        else if(humanScore === computerScore){
+            alert ('You Draw!')
+        }
+
+        else {
+            alert ('You Lost!')
+        }
+    }
+
+    alert(playGame())
 </script>
 
 </body>
